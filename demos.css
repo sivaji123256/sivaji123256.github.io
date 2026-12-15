@@ -1,0 +1,57 @@
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,5vw,80px);align-items:start;margin-top:clamp(64px,7vw,96px)}
+.case h3{font-size:clamp(25px,2.5vw,34px)}
+.case>div>p{margin-top:14px;color:var(--soft)}
+.case details{margin-top:20px}
+.case summary{font-weight:600;cursor:pointer;width:max-content}
+.case details ol{padding-left:22px;margin-top:12px;color:var(--soft);font-size:17px}
+.case details li{margin-top:8px;max-width:56ch}
+.demo{background:#fff;border-radius:8px;padding:clamp(18px,2.4vw,32px);min-width:0}
+.plain .demo{background:var(--mist)}
+.demo h4{font-size:20px;line-height:1.3}
+.demo .hint{color:var(--soft);font-size:16px;margin-top:4px}
+.demo .fake{color:var(--soft);font-size:14px;margin-top:18px}
+.demo button.act{font:700 17px/1 Archivo,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:14px 20px;cursor:pointer}
+.demo button.act:hover{background:var(--deep)}
+.demo button.act:disabled{background:#8aa0a8;cursor:default}
+.demo .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:20px}
+.demo .say2{font-size:16px;line-height:1.45;flex:1;min-width:210px}
+.demo ul{list-style:none;padding:0}
+.news{display:grid;gap:8px;margin-top:18px!important}
+.news li{border-left:5px solid #9db7bf;background:var(--mist);border-radius:0 6px 6px 0;padding:11px 14px;font-size:16px;line-height:1.35;display:flex;gap:6px 14px;justify-content:space-between;align-items:start;flex-wrap:wrap}
+.news b{font-weight:650}
+.news small{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.news p{font-size:16px;color:var(--soft);margin-top:6px;line-height:1.45}
+.news li>div{flex:1 1 230px}
+.news li.ok{border-color:var(--note)}
+.news li.no{opacity:.6}
+.tog{font:600 15px/1 Archivo,sans-serif;border:1.5px solid #7d98a1;background:#fff;color:var(--ink);border-radius:99px;padding:9px 14px;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--note);border-color:var(--note)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bids{margin-top:20px!important}
+.bids li{padding:13px 0;border-top:1.5px solid #cbdade;background:#fff}
+.bids .t{display:flex;justify-content:space-between;gap:14px;font-size:17px;line-height:1.35;font-weight:650}
+.bids .t span{flex:none;font-weight:700}
+.bar{height:8px;background:var(--mist);border-radius:4px;margin:8px 0 6px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--teal);transition:width .35s}
+.bids small{font-size:15px;color:var(--soft)}
+.chk{margin-top:14px!important}
+.chk li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:15px 0;border-top:1.5px solid #cbdade;align-items:center}
+.chk label{font-weight:650;font-size:17px;line-height:1.3}
+.chk small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.chk input{width:100%;accent-color:var(--teal)}
+.chk select{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1.5px solid #7d98a1;border-radius:6px;background:#fff;color:var(--ink)}
+.chk output{grid-column:1/-1;font-size:16px;line-height:1.45}
+.chk output b.yes{background:#d5e8e3}.chk output b.bad{background:#f7d4d8}.chk output b.ask{background:#ffe9a6}
+.chk output b{padding:1px 8px;border-radius:4px;margin-right:6px}
+.plot{position:relative;margin-top:16px;touch-action:pan-y}
+.plot svg{display:block;width:100%;height:290px;overflow:visible}
+.plot text{font:500 14px Archivo,sans-serif;fill:var(--soft)}
+.plot .tip{position:absolute;top:0;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:6px 10px;border-radius:5px;pointer-events:none;white-space:nowrap}
+.day{flex:1 1 230px;display:block;font-weight:650;font-size:16px}
+.day input{display:block;width:100%;accent-color:var(--teal);margin-top:8px}
+#fc-say{margin-top:16px;font-size:18px;line-height:1.45;min-height:4.4em;color:var(--ink)}
+.plain{padding-top:clamp(40px,5vw,72px)}
+.plain .case{margin-top:48px}
+.read .duo{margin-top:clamp(64px,7vw,96px)}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chk li{grid-template-columns:minmax(0,1fr);gap:8px}}
