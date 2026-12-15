@@ -1,0 +1,30 @@
+name: Build media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/assets.yml]
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg imagemagick webp
+      - run: git clone -q https://github.com/nikhil-rao20/sivaji-retta ../old && git -C ../old checkout -q cf32fc0c8ee6dfc6b17d3a2b6facce5762b0bd89
+      - name: Photos, clips and font
+        run: |
+          I=../old/imgs; V=../old/vids; mkdir -p media
+          w() { convert "$I/$1" -strip -resize "$3" -quality 80 "media/$2.webp"; }
+          w dp.jpg hero 1280x; w h1.jpg smart-villages 900x; w h2.jpg innohack 900x; w h3.jpg fiction2science 900x
+          w gallery_1.png kuala-lumpur 560x; w gallery_2.png singapore 560x; w gallery_3.png taj-mahal 560x; w gallery_4.png desert 560x; w gallery_5.png thailand 560x
+          convert $I/dp.jpg -gravity north -crop 1280x672+0+60 +repage -strip -quality 84 media/share.jpg
+          v() { ffmpeg -v error -y -ss "$3" -t "$4" -i "$1" -an -vf "$5,fps=24,format=yuv420p" -c:v libx264 -crf 29 -preset slow -movflags +faststart "media/$2.mp4"; ffmpeg -v error -y -ss 4 -i "media/$2.mp4" -frames:v 1 -q:v 4 "media/$2.jpg"; }
+          v $V/vid2.mp4 counting 4 20 "scale=800:-2"
+          v $I/video11.mp4 innotrack 66 5 "crop=776:412:418:154,scale=720:-2"
+          v $I/video12.mp4 alignfit 76.5 6 "crop=1146:430:62:50,scale=720:-2"
+          curl -sL https://registry.npmjs.org/@fontsource-variable/archivo/-/archivo-5.3.1.tgz | tar xz -C .. && cp ../package/files/archivo-latin-standard-normal.woff2 media/archivo.woff2
+      - run: |
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add media && git commit -qm "Add photos, clips and font" && git push || echo "Nothing to change"
