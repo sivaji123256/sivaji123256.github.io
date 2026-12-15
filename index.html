@@ -131,11 +131,12 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 @media(max-width:520px){body{font-size:17px}.notes dl{grid-template-columns:1fr}.notes .three{gap:12px}nav{gap:0 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw #out>*{animation:none}#dim{transition:none}}
 </style>
+<link rel="stylesheet" href="demos.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <header class="hero">
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#hackathons">Hackathons</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#work">Vision</a><a href="#genai">Agentic AI</a><a href="#forecasting">Forecasting</a><a href="#research">Research</a><a href="#hackathons">Hackathons</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
 <div class="shot" id="shot">
 <img src="media/hero.webp" width="1280" height="853" alt="Sivaji Retta speaking into a microphone beside a screen covered in yellow notes" fetchpriority="high">
 <svg viewBox="0 0 1280 853" aria-hidden="true"><defs><mask id="m"><rect width="1280" height="853" fill="#fff"/><g id="cut" fill="#000"></g></mask><linearGradient id="f"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".24" stop-color="#fff"/></linearGradient><mask id="e"><rect width="1280" height="853" fill="url(#f)"/></mask></defs><g mask="url(#e)"><rect id="dim" width="1280" height="853" mask="url(#m)"/></g><g id="out"></g></svg>
@@ -169,15 +170,36 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div>
 </div></section>
 
-<section class="read"><div class="in">
+<section class="read" id="genai"><div class="in">
 <h2>Systems that read and act</h2>
-<div class="g">
-<div class="big"><b>4.5 h</b><h3>Roughly what Capgemini Pulse saves every week</h3><p>A team of AI agents gathers industry news, removes duplicates and writes the summaries. An editor approves everything before it goes out.</p></div>
-<div class="l">
+<p class="lead">Generative and agentic AI. Agents do the reading, then a rule or a person makes the final call. Each project has a small demo to try.</p>
+
+<div class="case"><div><h3>Capgemini Pulse, a newsletter written by agents</h3><p>Pulse follows AI news across a curated list of sources and turns it into a weekly business newsletter. It saves roughly 4.5 hours of manual work every week, and an editor still approves what goes out.</p>
+<details><summary>How it works</summary><ol><li>Collectors read feeds and web pages, and store every story in PostgreSQL.</li><li>Stories about the same event are grouped by meaning, not by matching words.</li><li>A grounding agent picks the best evidence, a summariser writes, a critic looks for problems, a reviser fixes them and an editor agent builds the issue.</li><li>After human approval, the issue goes out by email.</li></ol><p>Built with LangGraph, n8n, a vector database and RAG.</p></details></div>
+<div class="demo"><h4>Run this week’s issue</h4><ul class="news" id="news"></ul><div class="row"><button class="act" id="news-go" type="button">Merge duplicates</button><p class="say2" id="news-say" aria-live="polite"></p></div><p class="fake">The stories are invented for this demo.</p></div></div>
+
+<div class="case"><div><h3>RFP intelligence, for choosing which tenders to chase</h3><p>Sales teams lose days reading tenders they could never win. This platform collects them from procurement portals, compares each one with the company’s past work, and emails a ranked shortlist with reasons.</p>
+<details><summary>How it works</summary><ol><li>Crawlers, including Crawl4AI, sign in to tender portals with the sales team’s access.</li><li>A language model turns each tender into a list of requirements.</li><li>Agentic RAG searches past wins for evidence on each requirement, and searches again when the evidence is weak.</li><li>Reranking and scoring produce the shortlist. Only the company’s own portfolio is indexed, so tenders are compared without being stored.</li></ol></details></div>
+<div class="demo"><h4>What has your company done before?</h4><p class="hint">Switch skills on and off. The shortlist re-ranks itself.</p><div class="skills" id="skills"></div><ul class="bids" id="bids"></ul><p class="fake">Invented tenders. The real system finds evidence with retrieval, this demo matches tags.</p></div></div>
+
+<div class="case"><div><h3>Golden parameter validation for Aramco Digital</h3><p>A golden parameter is the approved value an engineering system should have. This system compares recorded values with the approved ones. Fixed rules decide whatever they can, and a language model handles what rules can’t read, like different units or names.</p>
+<details><summary>How it works</summary><ol><li>Values arrive through SQL and REST APIs, with n8n running the workflow.</li><li>Rules written in Python check numbers, ranges and exact matches. The same input always gives the same answer.</li><li>Only unresolved cases go to the model, which explains its reasoning.</li><li>Discrepancies are reported so an engineer can decide.</li></ol></details></div>
+<div class="demo"><h4>Change what the site recorded</h4><ul class="chk" id="chk"></ul><p class="say2" id="chk-say" aria-live="polite" style="font-weight:650;margin-top:6px"></p><p class="fake">Example values only, not client data. The model’s replies here are prewritten.</p></div></div>
+
+<div class="duo">
 <div><h3>FalconMed AI</h3><p>A healthcare assistant that answers in Arabic and English without translating in between. It runs on a small Falcon model, so it can stay on a hospital’s own servers. Answers are scored for faithfulness to their sources.</p></div>
 <div><h3>AqarIQ</h3><p>Ask about Dubai property in plain language and get answers from official Dubai Land Department sales records, stored as a graph of areas, buildings, projects and metro stations.</p><div class="go"><a href="https://github.com/sivaji123256/dubai-realestate-graph-mcp">View AqarIQ on GitHub</a></div></div>
-<div><h3>Tender matching</h3><p>Agents read public procurement portals and rank each opportunity against a company’s past wins, so bid teams start with a shortlist.</p></div>
-</div></div>
+</div>
+</div></section>
+
+<section class="plain" id="forecasting"><div class="in">
+<h2 style="margin-top:clamp(32px,4vw,60px)">Systems that look ahead</h2>
+<div class="case"><div><h3>Predictive maintenance for Disney</h3><p>At Quantiphi I forecast the health of Disney’s operational machinery from time-series data. The forecasts fed the scheduling system, so maintenance could be planned before a breakdown instead of after one.</p>
+<details><summary>How it works</summary><ol><li>Machine readings stream in through Kafka and REST APIs.</li><li>LSTM models learn each signal’s trend and cycles, and forecast what comes next.</li><li>The forecast goes to an optimiser that picks when to service each machine.</li></ol></details></div>
+<div class="demo"><h4>When should this machine be serviced?</h4><p class="hint">Move through the days and watch the forecast change.</p><div class="plot" id="plot"><svg role="img" aria-label="Line chart of simulated machine wear, with a forecast, a wear limit and the booked service day. The result is written below."></svg></div>
+<p id="fc-say" aria-live="polite"></p>
+<div class="row" style="margin-top:8px"><button class="act" id="day-go" type="button">Play the days</button><label class="day" for="day">Today is day <span id="day-n">110</span><input id="day" type="range" min="40" max="135" value="110"></label></div>
+<p class="fake">Simulated readings, with a simple trend forecast in place of the LSTM.</p></div></div>
 </div></section>
 
 <section id="research"><div class="in">
@@ -212,11 +234,11 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 <section id="experience"><div class="in">
 <h2>Experience</h2>
 <ol class="jobs">
-<li><span>Mar 2025 to present</span><div><h3>Data Scientist, Capgemini Engineering</h3><p>Dubai. Industrial computer vision, multi-agent systems and retrieval, from first problem to monitored deployment. Includes a year on site at Emirates Global Aluminium.</p></div></li>
+<li><span>Mar 2025 to present</span><div><h3>Data Scientist, Capgemini Engineering</h3><p>Dubai. Industrial computer vision, multi-agent systems and retrieval, from first problem to monitored deployment. Work for Emirates Global Aluminium and Aramco Digital.</p></div></li>
 <li><span>May 2024 to Mar 2025</span><div><h3>AI Engineer, SENTINL</h3><p>Singapore. One model for detection, segmentation, pose, tracking and weight estimation, made small enough for edge hardware.</p></div></li>
 <li><span>Jan to Jun 2024</span><div><h3>Visiting Researcher, Singapore University of Technology and Design</h3><p>Segmentation from a handful of examples, and Vision Mamba for medical images.</p></div></li>
 <li><span>Oct 2022 to Apr 2024</span><div><h3>AI Researcher, animalEYEQ</h3><p>Singapore. Animal counting, segmentation and weight estimation, with four papers along the way.</p></div></li>
-<li><span>May 2021 to Oct 2022</span><div><h3>Machine Learning Engineer, Quantiphi</h3><p>Mumbai. Started as an intern. Forecasting for industrial machinery, sports analytics, and synthetic training data.</p></div></li>
+<li><span>May 2021 to Oct 2022</span><div><h3>Machine Learning Engineer, Quantiphi</h3><p>Mumbai. Started as an intern. Predictive maintenance for Disney, sports analytics, and synthetic training data.</p></div></li>
 <li class="small"><span>Feb to Mar 2020</span><div><h3>Research Intern, IIT Hyderabad</h3><p>Vehicle detection in bad weather and poor light, with Prof. C. Krishna Mohan.</p></div></li>
 <li class="small"><span>May to Jul 2019</span><div><h3>Research Intern, NIT Rourkela</h3><p>Live location tracking on a Raspberry Pi, with Dr. Santos Kumar Das.</p></div></li>
 <li class="small"><span>2015 to 2021</span><div><h3>B.Tech in Electronics and Communication, RGUKT-IIIT Nuzvid</h3><p>CGPA 8.57 out of 10, on a fully funded six-year programme for top rural students.</p></div></li>
@@ -277,5 +299,6 @@ document.querySelectorAll("[data-v]").forEach(v=>{const b=v.parentNode.querySele
  v.onplay=()=>b.textContent="Pause";v.onpause=()=>b.textContent="Play";
  b.onclick=()=>{v.held=!v.paused;v.paused?v.play():v.pause()};io.observe(v)});
 </script>
+<script src="demos.js" defer></script>
 </body>
 </html>
