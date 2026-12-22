@@ -173,7 +173,6 @@
   toggle.addEventListener('click',()=>{paused=!paused;motion()});
   buttons.forEach(btn=>btn.addEventListener('click',()=>{
     mode=btn.dataset.mode;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-    document.getElementById('core-tag').textContent=modedata[mode].tag;
     document.getElementById('core-desc').textContent=modedata[mode].desc;
     render();
   }));

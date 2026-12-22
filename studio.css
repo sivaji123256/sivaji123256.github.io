@@ -1,4 +1,4 @@
-/* Applied AI Studio — lightweight, dark, device-responsive visual system. */
+/* Lightweight, dark, device-responsive portfolio. */
 :root{
   color-scheme:dark;
   --deep:#090b13;--teal:#9e8cff;--mist:#141a29;--ink:#f4f3ff;--soft:#a8b1c5;--note:#80ead9;--pen:#a99bff;
@@ -214,3 +214,12 @@ figcaption button{color:var(--aqua)}
 @media(max-width:900px){.hero-inner{padding-top:42px;padding-bottom:38px}.core-stage{aspect-ratio:1.45}}
 @media(max-width:520px){.hero-inner{padding-top:38px}.core-stage{aspect-ratio:1.22}}
 @media(max-width:360px){.hero-copy h1{font-size:clamp(45px,14vw,51px)}.hero-actions a{padding:11px 12px}}
+
+/* Keep the animated visual free of decorative labels. */
+.brand-name{font-size:16px;line-height:1.15}
+.core-stage{aspect-ratio:1.30}
+#motion-toggle{position:absolute;top:14px;right:14px;z-index:3;font:500 11px Archivo,system-ui;color:#c2c9db;border:1px solid #ffffff26;background:#101425cc;border-radius:7px;padding:7px 10px;cursor:pointer}
+#motion-toggle:hover{color:#f4f3ff;background:#222840}
+.core-controls{padding:12px 16px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:520px){.brand-name{font-size:14px}.core-stage{aspect-ratio:1.22}.core-controls{padding:10px 12px}#motion-toggle{top:10px;right:10px}}
