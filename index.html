@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sivaji Retta, AI engineer and data scientist in Dubai</title>
+<title>Sivaji Retta | Applied AI Studio</title>
 <meta name="description" content="Sivaji Retta builds computer vision and agentic AI systems in Dubai. Projects, eight research papers, experience and hackathon wins.">
 <link rel="canonical" href="https://sivaji123256.github.io/">
 <meta property="og:title" content="Sivaji Retta">
@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sivaji123256.github.io/media/share.jpg">
 <meta property="og:url" content="https://sivaji123256.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12303c">
+<meta name="theme-color" content="#090b13">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2312303c'/><path d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' fill='none' stroke='%23ffcb2e' stroke-width='3'/></svg>">
 <link rel="preload" href="media/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sivaji Retta","jobTitle":"Data Scientist","url":"https://sivaji123256.github.io/","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"sameAs":["https://www.linkedin.com/in/sivaji-retta-a8920a146/","https://scholar.google.com/citations?user=UwkprTsAAAAJ","https://github.com/sivaji123256"]}</script>
@@ -132,37 +132,64 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw #out>*{animation:none}#dim{transition:none}}
 </style>
 <link rel="stylesheet" href="demos.css">
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
-<header class="hero">
-<nav aria-label="Sections"><a href="#work">Vision</a><a href="#genai">Agentic AI</a><a href="#forecasting">Forecasting</a><a href="#research">Research</a><a href="#hackathons">Hackathons</a><a href="#experience">Experience</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
-<div class="shot" id="shot">
-<img src="media/hero.webp" width="1280" height="853" alt="Sivaji Retta speaking into a microphone beside a screen covered in yellow notes" fetchpriority="high">
-<svg viewBox="0 0 1280 853" aria-hidden="true"><defs><mask id="m"><rect width="1280" height="853" fill="#fff"/><g id="cut" fill="#000"></g></mask><linearGradient id="f"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".24" stop-color="#fff"/></linearGradient><mask id="e"><rect width="1280" height="853" fill="url(#f)"/></mask></defs><g mask="url(#e)"><rect id="dim" width="1280" height="853" mask="url(#m)"/></g><g id="out"></g></svg>
+<header class="studio-hero" id="top">
+<nav class="studio-nav" aria-label="Sections">
+  <a class="brand" href="#top" aria-label="Sivaji Retta home"><span class="brand-mark">S<span>R</span></span><span class="brand-name">Sivaji Retta<small>Applied AI Studio</small></span></a>
+  <div class="nav-links" id="nav-links"><a href="#work">Vision</a><a href="#genai">GenAI</a><a href="#forecasting">Forecasting</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#hackathons">Hackathons</a><a href="#writing">Writing</a></div>
+  <a class="nav-contact" href="#contact">Let's connect <span class="studio-arrow" aria-hidden="true"></span></a>
+</nav>
+<div class="hero-inner in">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span> AI ENGINEER &amp; DATA SCIENTIST · DUBAI</p>
+    <h1>Intelligence,<br>in <span>motion.</span></h1>
+    <p class="hero-lead">I'm Sivaji Retta. I build computer vision, generative AI and agentic systems that move from research into the real world.</p>
+    <div class="hero-actions"><a class="button-primary" href="#work">Explore my work <span class="studio-arrow down" aria-hidden="true"></span></a><a class="button-secondary" href="#research">View research <span class="studio-arrow" aria-hidden="true"></span></a></div>
+    <div class="hero-social"><a href="https://github.com/sivaji123256">GitHub</a><a href="https://www.linkedin.com/in/sivaji-retta-a8920a146/">LinkedIn</a><a href="https://scholar.google.com/citations?user=UwkprTsAAAAJ">Google Scholar</a></div>
+  </div>
+  <div class="core-panel">
+    <div class="core-header"><span><i class="live-dot"></i> INTERACTIVE AI VISUALIZATION</span><button id="motion-toggle" type="button" aria-pressed="false" title="Pause animation">Pause</button></div>
+    <div class="core-stage" id="core-stage">
+      <div class="core-grid"></div><canvas id="intelligence-core" aria-label="Illustrative interactive three-dimensional AI architecture. Select a mode below." role="img"></canvas>
+      <div class="core-axis" aria-hidden="true"><span class="axis-x"></span><span class="axis-y"></span><span>3D</span></div>
+      <div class="core-tag" aria-hidden="true"><span class="live-dot"></span><span id="core-tag">Neural field</span></div>
+    </div>
+    <div class="core-controls">
+      <div class="core-tabs" role="group" aria-label="AI visualization mode"><button type="button" data-mode="vision" aria-pressed="true">Vision</button><button type="button" data-mode="agents" aria-pressed="false">Agents</button><button type="button" data-mode="language" aria-pressed="false">Language</button></div>
+      <p id="core-desc" aria-live="polite">Computer vision · spatial perception and feature extraction</p>
+      <p class="core-instruction">Move pointer to rotate · illustrative visualization</p>
+    </div>
+  </div>
 </div>
-<div class="say">
-<h1>Sivaji<br>Retta</h1>
-<p class="role">Data scientist and AI engineer in Dubai. I put computer vision and agentic AI into production, and publish research along the way.</p>
-<div class="ask">
-<label for="q">Describe something in the photo</label>
-<form id="form"><input id="q" autocomplete="off" placeholder="the yellow notes"><button>Find</button></form>
-<div class="chips" id="chips"></div>
-<p id="ans" aria-live="polite"></p>
-</div>
-</div>
+<div class="hero-strip in"><div><span>8</span><p>Research papers</p></div><div><span>36</span><p>Research citations <small>Dec 2026</small></p></div><div><span>2</span><p>Hackathon wins</p></div><div class="domains"><p>AI ENGINEERING</p><span>INDIA · SINGAPORE · UAE</span></div></div>
 </header>
 
 <main>
 <section id="work"><div class="in">
-<h2>Systems that see</h2>
+<div class="section-intro"><div><p class="eyebrow">COMPUTER VISION</p><h2>Systems that <em>see.</em></h2></div><p>Detection, segmentation, tracking and real-time edge intelligence.</p></div>
+<div class="vision-lab">
+  <div class="lab-media"><div class="shot" id="shot">
+<img src="media/hero.webp" width="1280" height="853" alt="Sivaji Retta speaking into a microphone beside a screen covered in yellow notes" loading="lazy">
+<svg viewBox="0 0 1280 853" aria-hidden="true"><defs><mask id="m"><rect width="1280" height="853" fill="#fff"/><g id="cut" fill="#000"></g></mask><linearGradient id="f"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".24" stop-color="#fff"/></linearGradient><mask id="e"><rect width="1280" height="853" fill="url(#f)"/></mask></defs><g mask="url(#e)"><rect id="dim" width="1280" height="853" mask="url(#m)"/></g><g id="out"></g></svg>
+</div>
+<div class="lab-frame-caption"><span class="live-dot"></span> Referring expression demo</div></div>
+  <div class="lab-copy"><p class="eyebrow">INTERACTIVE VISION LAB</p><h3>Find an object in a scene.</h3><p>Try the photo-based concept behind my RefYOLO-HuMAR research. This lightweight demo uses predefined regions and keyword matching, not a live model.</p><div class="ask">
+<label for="q">Describe something in the photo</label>
+<form id="form"><input id="q" autocomplete="off" placeholder="the yellow notes"><button type="submit">Find</button></form>
+<div class="chips" id="chips"></div>
+<p id="ans" aria-live="polite"></p>
+</div></div>
+</div>
 <div class="pair">
 <figure><video data-v src="media/counting.mp4" poster="media/counting.jpg" width="800" height="414" muted loop playsinline preload="none" aria-label="Pigs walking up a truck ramp, each one outlined and counted as it crosses a line"></video><figcaption><span>Counting pigs as they board a truck</span><button>Pause</button></figcaption></figure>
 <div><h3>Livestock vision on the edge</h3><p>At animalEYEQ and SENTINL in Singapore I built camera systems that count animals, check their health and estimate their weight, tuned to run on small devices at the farm. The work led to the CattleEyeView dataset and mtYOLO, one network that returns box, mask and pose together.</p><div class="go"><a href="https://sivaji123256.github.io/mtyolo-page/">See mtYOLO</a><a href="https://ieeexplore.ieee.org/abstract/document/10402676">Read CattleEyeView</a></div></div>
 </div>
 <div class="duo">
 <div><h3>Safety monitoring at an aluminium producer</h3><p>At Emirates Global Aluminium, through Capgemini Engineering, I led AI work that turns site cameras into live safety monitoring. It flags missing protective equipment, people entering restricted zones, and vehicles passing too close to pedestrians.</p></div>
-<div><h3>Finding one person from a sentence</h3><p>RefYOLO-HuMAR is my current research: given a crowd and a description, pick out the one person it means. The dataset has over 95,000 images and 540,000 annotations. The photo search at the top of this page is a small nod to it.</p><div class="go"><a href="https://sivaji123256.github.io/humar/">Explore RefYOLO-HuMAR</a></div></div>
+<div><h3>Finding one person from a sentence</h3><p>RefYOLO-HuMAR is my current research: given a crowd and a description, pick out the one person it means. The dataset has over 95,000 images and 540,000 annotations. The interactive vision lab above is a small nod to it.</p><div class="go"><a href="https://sivaji123256.github.io/humar/">Explore RefYOLO-HuMAR</a></div></div>
 </div>
 <div class="duo b">
 <figure><video data-v src="media/innotrack.mp4" poster="media/innotrack.jpg" width="720" height="382" muted loop playsinline preload="none" aria-label="Overhead view of shoppers, each with a tracking box and number"></video><figcaption><span><b>InnoTrack</b> follows shoppers through a store and measures time spent in each aisle</span><button>Pause</button></figcaption></figure>
@@ -171,7 +198,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div></section>
 
 <section class="read" id="genai"><div class="in">
-<h2>Systems that read and act</h2>
+<p class="eyebrow">GENERATIVE &amp; AGENTIC AI</p><h2>Systems that <em>read and act.</em></h2>
 <p class="lead">Generative and agentic AI. Agents do the reading, then a rule or a person makes the final call. Each project has a small demo to try.</p>
 
 <div class="case"><div><h3>Capgemini Pulse, a newsletter written by agents</h3><p>Pulse follows AI news across a curated list of sources and turns it into a weekly business newsletter. It saves roughly 4.5 hours of manual work every week, and an editor still approves what goes out.</p>
@@ -193,7 +220,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div></section>
 
 <section class="plain" id="forecasting"><div class="in">
-<h2 style="margin-top:clamp(32px,4vw,60px)">Systems that look ahead</h2>
+<p class="eyebrow">PREDICTIVE INTELLIGENCE</p><h2>Systems that <em>look ahead.</em></h2>
 <div class="case"><div><h3>Predictive maintenance for Disney</h3><p>At Quantiphi I forecast the health of Disney’s operational machinery from time-series data. The forecasts fed the scheduling system, so maintenance could be planned before a breakdown instead of after one.</p>
 <details><summary>How it works</summary><ol><li>Machine readings stream in through Kafka and REST APIs.</li><li>LSTM models learn each signal’s trend and cycles, and forecast what comes next.</li><li>The forecast goes to an optimiser that picks when to service each machine.</li></ol></details></div>
 <div class="demo"><h4>When should this machine be serviced?</h4><p class="hint">Move through the days and watch the forecast change.</p><div class="plot" id="plot"><svg role="img" aria-label="Line chart of simulated machine wear, with a forecast, a wear limit and the booked service day. The result is written below."></svg></div>
@@ -203,7 +230,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div></section>
 
 <section id="research"><div class="in">
-<h2>Eight papers, from barns to ultrasound</h2>
+<p class="eyebrow">RESEARCH &amp; PUBLICATIONS</p><h2>Eight papers,<br>from barns to <em>ultrasound.</em></h2>
 <p class="lead">Cited 36 times as of December 2026, 24 of them for CattleEyeView. The full list is on <a href="https://scholar.google.com/citations?user=UwkprTsAAAAJ">Google Scholar</a>.</p>
 <ol class="pubs">
 <li><time>2026</time><div><h3>CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology</h3><p>NR Sulake, SME Machara, <b>S Retta</b>, II Ganapathi, M Owais, I Hussain</p></div><p class="v">MICCAI workshop on computational pathology (COMPAYL)</p></li>
@@ -218,7 +245,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div></section>
 
 <section class="notes" id="hackathons"><div class="in">
-<div class="top"><div><h2>Two hackathons won, three finals</h2><p style="margin-top:22px;font-size:20px">All between 2017 and 2020, while I was a student at RGUKT-IIIT Nuzvid.</p></div>
+<div class="top"><div><p class="eyebrow">HACKATHONS</p><h2>Two hackathons won,<br><em>three finals.</em></h2><p style="margin-top:22px;font-size:20px">All between 2017 and 2020, while I was a student at RGUKT-IIIT Nuzvid.</p></div>
 <figure><img src="media/fiction2science.webp" width="900" height="600" loading="lazy" alt="The Fiction2Science team on stage holding certificates"><figcaption>Top eight at Fiction2Science, Bangalore</figcaption></figure></div>
 <div class="three"><figure><img src="media/innohack.webp" width="900" height="600" loading="lazy" alt="A group on stage holding a large prize cheque"><figcaption>Winners of SUS InnoHack</figcaption></figure><figure><img src="media/smart-villages.webp" width="900" height="589" loading="lazy" alt="Award ceremony for the Open Innovation Hackathon on building smart villages"><figcaption>Winners at the Open Innovation Hackathon</figcaption></figure></div>
 <dl>
@@ -232,7 +259,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div></section>
 
 <section id="experience"><div class="in">
-<h2>Experience</h2>
+<p class="eyebrow">MY JOURNEY</p><h2>Research to <em>production.</em></h2>
 <ol class="jobs">
 <li><span>Mar 2025 to present</span><div><h3>Data Scientist, Capgemini Engineering</h3><p>Dubai. Industrial computer vision, multi-agent systems and retrieval, from first problem to monitored deployment. Work for Emirates Global Aluminium and Aramco Digital.</p></div></li>
 <li><span>May 2024 to Mar 2025</span><div><h3>AI Engineer, SENTINL</h3><p>Singapore. One model for detection, segmentation, pose, tracking and weight estimation, made small enough for edge hardware.</p></div></li>
@@ -247,7 +274,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </div></section>
 
 <section class="posts" id="writing"><div class="in">
-<h2>Writing on LinkedIn</h2>
+<p class="eyebrow">PERSPECTIVES</p><h2>Writing on <em>LinkedIn.</em></h2>
 <p class="lead">I explain new models and what they mean for companies in the Gulf. <a href="https://www.linkedin.com/in/sivaji-retta-a8920a146/recent-activity/all/">See all posts</a></p>
 <ul>
 <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7489972075705827328/">Kimi K3 and GLM-5.2: one problem, two architectures</a><p>How two open models reach a million tokens of context, and which is easier to host yourself.</p></li>
@@ -259,7 +286,7 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 </main>
 
 <footer class="life"><div class="in">
-<h2>Away from the screen</h2>
+<p class="eyebrow">BEYOND AI</p><h2>Away from the <em>screen.</em></h2>
 <div class="trip">
 <figure><img src="media/singapore.webp" width="560" height="699" loading="lazy" alt="Sivaji posing with the Merlion fountain"><figcaption>Singapore</figcaption></figure>
 <figure><img src="media/kuala-lumpur.webp" width="560" height="699" loading="lazy" alt="Sivaji beside a large red I love KL sign"><figcaption>Kuala Lumpur</figcaption></figure>
@@ -267,9 +294,9 @@ figcaption button{font:inherit;font-weight:600;color:var(--ink);background:none;
 <figure><img src="media/desert.webp" width="560" height="700" loading="lazy" alt="Sivaji riding a camel at sunset"><figcaption>Desert at sunset</figcaption></figure>
 <figure><img src="media/thailand.webp" width="560" height="703" loading="lazy" alt="Sivaji on the bow of a boat with arms spread"><figcaption>Thailand</figcaption></figure>
 </div>
-<div class="end" id="contact"><h2>Have something to build?</h2><p>Write to me about a project, a paper or a role.</p>
+<div class="end" id="contact"><h2>Have something<br>to <em>build?</em></h2><p>Write to me about a project, a paper or a role.</p>
 <a class="mail" href="mailto:sivajiretta171@gmail.com">sivajiretta171@gmail.com</a>
-<div class="foot"><a href="https://www.linkedin.com/in/sivaji-retta-a8920a146/">LinkedIn</a><a href="https://scholar.google.com/citations?user=UwkprTsAAAAJ">Google Scholar</a><a href="https://github.com/sivaji123256">GitHub</a></div></div>
+<div class="foot"><a href="#hackathons">Hackathons</a><a href="#writing">Writing</a><a href="https://www.linkedin.com/in/sivaji-retta-a8920a146/">LinkedIn</a><a href="https://scholar.google.com/citations?user=UwkprTsAAAAJ">Google Scholar</a><a href="https://github.com/sivaji123256">GitHub</a></div></div>
 </div></footer>
 
 <script>
@@ -300,5 +327,7 @@ document.querySelectorAll("[data-v]").forEach(v=>{const b=v.parentNode.querySele
  b.onclick=()=>{v.held=!v.paused;v.paused?v.play():v.pause()};io.observe(v)});
 </script>
 <script src="demos.js" defer></script>
+<script src="studio.js" defer></script>
 </body>
 </html>
+
